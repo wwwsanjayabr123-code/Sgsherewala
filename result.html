@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Result</h2>
+<p>Name: <span id="n"></span></p>
+<p>Score: <span id="s"></span></p>
+
+<button onclick="review()">Review Answers</button>
+<button onclick="download()">Download Result</button>
+
+<script>
+let name = localStorage.getItem("student");
+let score = localStorage.getItem("score");
+
+document.getElementById("n").innerText = name;
+document.getElementById("s").innerText = score;
+
+function review(){
+  window.location = "review.html";
+}
+
+function download(){
+  let data = `Name: ${name}\nScore: ${score}`;
+  let file = new Blob([data], {type:"text/plain"});
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(file);
+  a.download = "SGCLASSES_Result.txt";
+  a.click();
+}
+</script>
+
+</body>
+</html>

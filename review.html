@@ -1,0 +1,15 @@
+<script src="questions.js"></script>
+<script>
+let ans = JSON.parse(localStorage.getItem("answers"));
+let out = "";
+
+questions.forEach((q,i)=>{
+  out += `<p>
+  ${q.en}<br>
+  Your Answer: ${q.options[ans[i]] || "Not Attempted"}<br>
+  Correct Answer: ${q.options[q.ans]}
+  </p><hr>`;
+});
+
+document.write(out);
+</script>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SGCLASSES SHEREWALA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>SGCLASSES SHEREWALA – Online Test</h2>
+
+<input id="name" placeholder="Enter Student Name"><br><br>
+
+<select id="lang">
+  <option value="en">English</option>
+  <option value="hi">Hindi</option>
+  <option value="pa">Punjabi</option>
+</select><br><br>
+
+<input id="pass" placeholder="Enter Test Password"><br><br>
+
+<button onclick="startTest()">Start Test</button>
+
+<script>
+function startTest(){
+  if(pass.value !== "SGS123"){
+    alert("Wrong Password");
+    return;
+  }
+  localStorage.setItem("student", name.value);
+  localStorage.setItem("lang", lang.value);
+  window.location = "test.html";
+}
+</script>
+
+</body>
+</html>
